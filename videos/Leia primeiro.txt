@@ -1,0 +1,25 @@
+VÍDEOS TUTORIAIS DO PAINEL
+
+Coloque aqui os vídeos que devem aparecer para todo mundo que abrir o painel.
+Use MP4 e exatamente estes nomes:
+
+cadastrar-cliente.mp4     Cadastrar um cliente
+editar-cliente.mp4        Achar e editar um cliente
+nova-condicional.mp4      Fazer uma condicional
+acerto-condicional.mp4    Fazer o acerto da condicional
+novo-aluguel.mp4          Alugar um terno
+entrega-devolucao.mp4     Entregar e receber o terno
+agenda-ternos.mp4         Ver a agenda dos ternos
+adicionar-terno.mp4       Adicionar um terno
+adicionar-peca.mp4        Adicionar uma peça ao site
+lembrar-whatsapp.mp4      Lembrar o cliente no WhatsApp
+dados-loja.mp4            Mudar os dados da loja
+copia-seguranca.mp4       Guardar uma cópia de segurança
+
+Depois publique a pasta de novo. No GitHub, cada arquivo pode ter até 100 MB.
+Os vídeos publicados ficam públicos: não mostre dados de clientes reais.
+
+Quem usa o painel só assiste: não consegue colocar, editar nem remover.
+Enquanto o arquivo não existe, aparece "Vídeo em breve".
+
+Se for mandar a pasta "Para enviar", copie esta pasta videos para dentro dela.

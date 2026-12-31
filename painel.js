@@ -50,9 +50,9 @@ const nada=(t,b,a)=>`<div class="vazio"><p>${t}</p><button class="go" data-a="${
 
 /* ---------- painel: abas ---------- */
 let aba='hoje',bp='',bc='',sub='reservas',agIni='';
-const ABAS=[['hoje','Hoje'],['cli','Clientes'],['cond','Condicional'],['ternos','Ternos'],['pecas','Peças'],['apar','Ajustes']];
+const ABAS=[['hoje','Hoje'],['cli','Clientes'],['cond','Condicional'],['ternos','Ternos'],['pecas','Peças'],['vid','Vídeos'],['apar','Ajustes']];
 const moldura=at=>{app.innerHTML=`<div class="pt"><div class="w"><h1 class="logo">${marca()}<span class="so">Painel</span></h1><a class="btn" href="index.html" target="_blank" rel="noopener">Ver o site</a></div></div><main class="w pnl"><nav class="abas" aria-label="Áreas do painel">${ABAS.map(([k,n])=>`<button data-a="aba" data-t="${k}" ${at==k?'aria-current="page"':''}>${n}</button>`).join('')}</nav><div id="pn"></div></main>`;const b=$('.abas [aria-current]');if(b)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-20};
-function painel(){moldura(aba);({hoje:pnHoje,cli:pnCli,cond:pnCond,ternos:pnTernos,pecas:pnPecas,apar:pnApar})[aba]()}
+function painel(){moldura(aba);({hoje:pnHoje,cli:pnCli,cond:pnCond,ternos:pnTernos,pecas:pnPecas,vid:pnVid,apar:pnApar})[aba]()}
 const eventos=()=>[...L.conds.filter(aberta).map(k=>({d:k.prazo,t:'Acerto de condicional',h:linCond(k)})),...L.alugs.filter(ativo).map(a=>a.st=='reservado'?{d:a.ret,t:'Entregar terno',h:linAlug(a)}:{d:a.dev,t:'Receber terno de volta',h:linAlug(a)})].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 function pnHoje(){
  const e=eventos(),h=hoje(),f=L.conds.flatMap(fora),r=L.alugs.filter(a=>a.st=='retirado');
@@ -261,6 +261,27 @@ document.addEventListener('change',async e=>{const t=e.target;
   if(t.id=='c-volta'){let o;try{o=JSON.parse(await t.files[0].text())}catch{}t.value='';if(!valida(o))return toast('Esse arquivo não é uma cópia do app.');aba='hoje';muda(()=>{L=migra({...VAZIO(),...o,ver:o.ver,cfg:{...CFG(),...o.cfg}})},'Cópia restaurada.')}
   if(t.dataset.bf){L.cfg.ban[t.dataset.bf].f=await reduz(t.files[0],1600);salva();painel();toast('Banner salvo.')}
  }catch{if($('#cx-cor')){leCor();pcores()}ruim()}});
+
+/* ---------- vídeos tutoriais ---------- */
+/* Só para assistir: pelo painel ninguém coloca, edita nem remove vídeo.
+   O vídeo é o arquivo videos/<nome>.mp4, ao lado do painel. Título e subtítulo mudam aqui na lista. */
+const VIDS=[
+ ['cadastrar-cliente','Cadastrar um cliente','Como anotar nome, WhatsApp e as medidas que ele usa.'],
+ ['editar-cliente','Achar e editar um cliente','Como buscar pelo nome ou telefone e corrigir o cadastro.'],
+ ['nova-condicional','Fazer uma condicional','Como escolher as peças que o cliente leva para provar em casa.'],
+ ['acerto-condicional','Fazer o acerto da condicional','Como marcar o que ele devolveu e o que ele comprou.'],
+ ['novo-aluguel','Alugar um terno','Como marcar a data do evento e escolher um terno livre.'],
+ ['entrega-devolucao','Entregar e receber o terno','Como registrar o pagamento, a retirada e a devolução.'],
+ ['agenda-ternos','Ver a agenda dos ternos','Como saber quais ternos estão reservados em cada dia.'],
+ ['adicionar-terno','Adicionar um terno','Como cadastrar fotos, valor do aluguel e tamanhos.'],
+ ['adicionar-peca','Adicionar uma peça ao site','Como colocar fotos, preço, cores e estoque.'],
+ ['lembrar-whatsapp','Lembrar o cliente no WhatsApp','Como avisar do prazo com a mensagem já pronta.'],
+ ['dados-loja','Mudar os dados da loja','Como trocar WhatsApp, endereço, logo e fotos do site.'],
+ ['copia-seguranca','Guardar uma cópia de segurança','Como baixar a cópia e trazer os dados de volta.']
+].map(([id,t,s])=>({id,t,s}));
+function pnVid(){
+ $('#pn').innerHTML=`<p class="res">Ficou com dúvida? Escolha o vídeo do que você quer fazer.</p><div class="vds">${VIDS.map(x=>`<article class="vd" data-v="${x.id}"><div class="vq"><span class="note">Vídeo em breve</span></div><h3>${esc(x.t)}</h3><p class="note">${esc(x.s)}</p></article>`).join('')}</div>`;
+ document.querySelectorAll('.vd').forEach((el,i)=>{const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',VIDS[i].t);v.onloadedmetadata=()=>el.querySelector('.vq').replaceChildren(v);v.src=`videos/${VIDS[i].id}.mp4`})}
 
 function rota(){const h=location.hash.slice(1),cl=h.startsWith('cliente-')&&cliente(h.slice(8));if(dlg.open)fecha();tema();if(cl)pgCliente(cl);else painel();if(arguments[0]!==1)scrollTo(0,0)}
 L=EXEMPLO();addEventListener('hashchange',()=>rota());rota();
